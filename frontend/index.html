@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangoChain: Blockchain-Verified Mango Supply Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>MangoChain</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="wallet-section">
+            <button id="connectWallet" class="btn-wallet">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Connect Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🔗 Blockchain-Powered</div>
+            <h1>MangoChain</h1>
+            <h2>Blockchain-Verified Mango Supply Network</h2>
+            <p>Track your mangoes from farm to fork with complete transparency. 
+               Verify authenticity, ensure quality, and build trust in the agricultural supply chain.</p>
+            <div class="hero-buttons">
+                <button id="getStarted" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+                <button id="verifyProduct" class="btn-secondary">
+                    <i class="fas fa-qrcode"></i> Verify Product
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalBatches">7</span>
+                    <span class="stat-label">Batches Tracked</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="totalUsers">30</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Verified</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+
+<div class="tree-scene">
+
+<!-- BACK TREE -->
+<div class="tree back-tree">
+<svg viewBox="0 0 300 320" class="tree-svg">
+
+<g class="canopy">
+
+<!-- leaf clusters -->
+<ellipse cx="160" cy="100" rx="120" ry="75" fill="#8bdd65"/>
+<ellipse cx="95" cy="130" rx="85" ry="60" fill="#8bdd65"/>
+<ellipse cx="225" cy="130" rx="85" ry="60" fill="#8bdd65"/>
+<ellipse cx="160" cy="65" rx="80" ry="50" fill="#8bdd65"/>
+
+<!-- scattered mangoes like sketch -->
+
+<!-- left edge -->
+<ellipse cx="70" cy="120" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="85" cy="95" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- upper canopy -->
+<ellipse cx="120" cy="65" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="150" cy="55" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="180" cy="70" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- right edge -->
+<ellipse cx="230" cy="105" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="250" cy="130" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- branch area -->
+<ellipse cx="140" cy="110" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="170" cy="120" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- middle scattered -->
+<ellipse cx="110" cy="140" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="150" cy="150" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="190" cy="145" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- bottom canopy -->
+<ellipse cx="95" cy="165" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="135" cy="170" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="175" cy="170" rx="8" ry="12" fill="#ff9f43"/>
+
+</g>
+
+<!-- trunk -->
+<path d="M140 160
+         C125 210 125 260 120 300
+         L180 300
+         C175 260 175 210 160 160 Z"
+fill="#8b5a2b"/>
+
+<!-- smooth branches -->
+<path d="M150 160 C120 130 95 115 75 110"
+stroke="#7b4b2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+<path d="M150 160 C180 130 205 115 225 110"
+stroke="#7b4b2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+<path d="M150 160 C145 135 135 120 130 105"
+stroke="#7b4b2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+
+
+</svg>
+</div>
+
+
+
+<!-- FRONT TREE -->
+<div class="tree front-tree">
+<svg viewBox="0 0 320 340" class="tree-svg">
+
+<g class="canopy">
+
+<!-- leaf clusters -->
+<ellipse cx="160" cy="100" rx="120" ry="75" fill="#8bdd65"/>
+<ellipse cx="95" cy="130" rx="85" ry="60" fill="#8bdd65"/>
+<ellipse cx="225" cy="130" rx="85" ry="60" fill="#8bdd65"/>
+<ellipse cx="160" cy="65" rx="80" ry="50" fill="#8bdd65"/>
+
+<!-- scattered mangoes like sketch -->
+
+<!-- left edge -->
+<ellipse cx="70" cy="120" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="85" cy="95" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- upper canopy -->
+<ellipse cx="120" cy="65" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="150" cy="55" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="180" cy="70" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- right edge -->
+<ellipse cx="230" cy="105" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="250" cy="130" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- branch area -->
+<ellipse cx="140" cy="110" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="170" cy="120" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- middle scattered -->
+<ellipse cx="110" cy="140" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="150" cy="150" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="190" cy="145" rx="8" ry="12" fill="#ff9f43"/>
+
+<!-- bottom canopy -->
+<ellipse cx="95" cy="165" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="135" cy="170" rx="8" ry="12" fill="#ff9f43"/>
+<ellipse cx="175" cy="170" rx="8" ry="12" fill="#ff9f43"/>
+
+</g>
+
+<!-- trunk -->
+<path d="M150 170
+         C130 230 130 285 125 330
+         L195 330
+         C190 285 190 230 170 170 Z"
+fill="#8b5a2b"/>
+
+<!-- curved branches -->
+<path d="M160 170 C120 140 100 125 70 120"
+stroke="#7b4b2a" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+<path d="M160 170 C200 140 220 125 250 120"
+stroke="#7b4b2a" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+<path d="M160 170 C155 140 140 125 135 110"
+stroke="#7b4b2a" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+<!-- 14 scattered mangoes -->
+
+</svg>
+</div>
+
+</div>
+
+
+<div class="chain-links">
+
+<div class="link">
+<i class="fas fa-tractor"></i>
+</div>
+
+<div class="link">
+<i class="fas fa-warehouse"></i>
+</div>
+
+<div class="link">
+<i class="fas fa-truck"></i>
+</div>
+
+<div class="link">
+<i class="fas fa-store"></i>
+</div>
+
+</div>
+
+</div>
+    </section>
+
+    <!-- Role Selection Modal -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Select Your Role</h2>
+            <p>Choose your role to access the appropriate dashboard</p>
+            <div class="role-grid">
+                <button class="role-card" data-role="farmer">
+                    <i class="fas fa-tractor"></i>
+                    <h3>Farmer</h3>
+                    <p>Register batches & harvest details</p>
+                </button>
+                <button class="role-card" data-role="warehouse">
+                    <i class="fas fa-warehouse"></i>
+                    <h3>Warehouse</h3>
+                    <p>Quality check & storage</p>
+                </button>
+                <button class="role-card" data-role="distributor">
+                    <i class="fas fa-truck"></i>
+                    <h3>Distributor</h3>
+                    <p>Generate invoices & transport</p>
+                </button>
+                <button class="role-card" data-role="retailer">
+                    <i class="fas fa-store"></i>
+                    <h3>Retailer</h3>
+                    <p>Verify & sell products</p>
+                </button>
+                <button class="role-card" data-role="admin">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Admin</h3>
+                    <p>Manage users & transactions</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <h2 id="dashboardTitle">Dashboard</h2>
+                <p id="userRole">Role: <span id="currentRole">Not Connected</span></p>
+            </div>
+            <button id="disconnectWallet" class="btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Disconnect
+            </button>
+        </div>
+
+        <!-- Farmer Dashboard -->
+        <div id="farmerDashboard" class="role-dashboard hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Register New Batch</h3>
+                    </div>
+                    <form id="createBatchForm">
+                        <div class="form-group">
+                            <label>Mango Type</label>
+                            <select id="mangoType" required>
+                                <option value="">Select Type</option>
+                                <option value="Alphonso">Alphonso</option>
+                                <option value="Kesar">Kesar</option>
+                                <option value="Totapuri">Totapuri</option>
+                                <option value="Neelam">Neelam</option>
+                                <option value="Langra">Langra</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity (kg)</label>
+                            <input type="number" id="quantity" placeholder="Enter quantity in kg" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Harvest Date</label>
+                            <input type="date" id="harvestDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Farm Location</label>
+                            <input type="text" id="farmLocation" placeholder="e.g., Ratnagiri, Maharashtra" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="isOrganic"> Organic Mango
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Create Batch
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-list"></i>
+                        <h3>My Batches</h3>
+                    </div>
+                    <div id="farmerBatchesList" class="batches-list">
+                        <p class="no-data">No batches registered yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warehouse Dashboard -->
+        <div id="warehouseDashboard" class="role-dashboard hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>Quality Check</h3>
+                    </div>
+                    <form id="qualityCheckForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="qcBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Quality Grade</label>
+                            <select id="qualityGrade" required>
+                                <option value="">Select Grade</option>
+                                <option value="1">Grade A (Premium)</option>
+                                <option value="2">Grade B (Standard)</option>
+                                <option value="3">Grade C (Economy)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quality Notes</label>
+                            <textarea id="qualityNotes" placeholder="Enter quality notes..." rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check"></i> Update Quality
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Transfer to Distributor</h3>
+                    </div>
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="transferBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Distributor Address</label>
+                            <input type="text" id="distributorAddress" placeholder="Enter distributor wallet address" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Transfer Batch
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Distributor Dashboard -->
+        <div id="distributorDashboard" class="role-dashboard hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-file-invoice"></i>
+                        <h3>Generate Invoice</h3>
+                    </div>
+                    <form id="invoiceForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="invoiceBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Buyer Name</label>
+                            <input type="text" id="buyerName" placeholder="Enter buyer name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (ETH)</label>
+                            <input type="number" id="price" placeholder="Enter price in ETH" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Invoice</label>
+                            <input type="file" id="invoiceFile" accept=".pdf,.jpg,.png">
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-file-contract"></i> Generate Invoice
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-truck-loading"></i>
+                        <h3>Mark In Transit</h3>
+                    </div>
+                    <form id="transitForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="transitBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Transport Details</label>
+                            <input type="text" id="transportDetails" placeholder="Vehicle number, driver name" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-shipping-fast"></i> Start Transit
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Deliver to Retailer</h3>
+                    </div>
+                    <form id="deliverForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="deliverBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Retailer ID</label>
+                            <input type="number" id="retailerId" placeholder="Enter retailer ID" required min="1">
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-hand-holding"></i> Complete Delivery
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retailer Dashboard -->
+        <div id="retailerDashboard" class="role-dashboard hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-search"></i>
+                        <h3>Verify Batch</h3>
+                    </div>
+                    <form id="verifyBatchForm">
+                        <div class="form-group">
+                            <label>Batch ID</label>
+                            <input type="number" id="verifyBatchId" placeholder="Enter batch ID" required min="1">
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check-double"></i> Verify Batch
+                        </button>
+                    </form>
+                    <div id="verificationResult" class="verification-result hidden"></div>
+                </div>
+
+                <div class="card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-history"></i>
+                        <h3>Batch Details</h3>
+                    </div>
+                    <div id="batchDetails" class="batch-details">
+                        <p class="no-data">Enter batch ID to view details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="role-dashboard hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Register New User</h3>
+                    </div>
+                    <form id="registerUserForm">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="newUserName" placeholder="Enter name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="newUserLocation" placeholder="Enter location" required>
+                        </div>
+                        <div class="form-group">
+                            <label>License Number</label>
+                            <input type="text" id="newUserLicense" placeholder="Enter license number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="newUserRole" required>
+                                <option value="">Select Role</option>
+                                <option value="1">Farmer</option>
+                                <option value="2">Warehouse</option>
+                                <option value="3">Distributor</option>
+                                <option value="4">Retailer</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Register User
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-check"></i>
+                        <h3>Approve Users</h3>
+                    </div>
+                    <form id="approveUserForm">
+                        <div class="form-group">
+                            <label>User Wallet Address</label>
+                            <input type="text" id="approveUserAddress" placeholder="Enter wallet address" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check"></i> Approve User
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>System Statistics</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-boxes"></i>
+                            <h4>Total Batches</h4>
+                            <span id="adminTotalBatches">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h4>Total Users</h4>
+                            <span id="adminTotalUsers">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tractor"></i>
+                            <h4>Farmers</h4>
+                            <span id="adminFarmers">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-warehouse"></i>
+                            <h4>Warehouses</h4>
+                            <span id="adminWarehouses">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>About MangoChain</h2>
+            <p>Revolutionizing the agricultural supply chain with blockchain technology</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure & Immutable</h3>
+                <p>All data is stored on blockchain ensuring tamper-proof records that cannot be modified</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-eye"></i>
+                <h3>Transparent</h3>
+                <p>Every stakeholder can view and verify the complete journey of mangoes</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Traceable</h3>
+                <p>Track products from farm to consumer with complete visibility at each stage</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Trustworthy</h3>
+                <p>Builds trust between farmers, distributors, retailers, and consumers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="workflow">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Simple flow from farm to table</p>
+        </div>
+        <div class="workflow-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fas fa-tractor"></i></div>
+                <h3>Farmer</h3>
+                <p>Registers mango batch with harvest details</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fas fa-warehouse"></i></div>
+                <h3>Warehouse</h3>
+                <p>Quality check and grading</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fas fa-truck"></i></div>
+                <h3>Distributor</h3>
+                <p>Generates invoice & transports</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-icon"><i class="fas fa-qrcode"></i></div>
+                <h3>Consumer</h3>
+                <p>Verifies authenticity via QR</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-leaf"></i>
+                <span>MangoChain</span>
+            </div>
+            <p>Blockchain-Verified Mango Supply Network</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">© 2024 MangoChain. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

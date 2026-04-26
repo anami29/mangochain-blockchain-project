@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Product - MangoChain</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .verification-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
+        }
+
+        .verification-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 60px;
+        }
+
+        .verification-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .verification-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .verification-header p {
+            opacity: 0.8;
+        }
+
+        .verification-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .qr-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7c59f 100%);
+            border-radius: 20px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: #e0e0e0;
+        }
+
+        .or-divider span {
+            padding: 0 1rem;
+            color: var(--text-light);
+        }
+
+        .manual-entry {
+            text-align: center;
+        }
+
+        .manual-entry h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .batch-input-group {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .batch-input-group input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .batch-input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .batch-input-group button {
+            padding: 15px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .batch-input-group button:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .verification-result-card {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .verification-result-card.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .verification-result-card.error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-header i {
+            font-size: 2.5rem;
+        }
+
+        .verification-result-card.success .result-header i {
+            color: #28a745;
+        }
+
+        .verification-result-card.error .result-header i {
+            color: #dc3545;
+        }
+
+        .result-header h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .journey-timeline {
+            margin-top: 2rem;
+        }
+
+        .journey-timeline h4 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            border: 2px solid white;
+        }
+
+        .timeline-item.completed::before {
+            background: #28a745;
+        }
+
+        .timeline-item.active::before {
+            background: var(--primary-color);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+        }
+
+        .timeline-content h5 {
+            margin: 0;
+            color: var(--dark-color);
+        }
+
+        .timeline-content p {
+            margin: 0.3rem 0 0;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .batch-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item span {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .invoice-section {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .invoice-section h5 {
+            margin: 0 0 1rem;
+            color: var(--dark-color);
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-home a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-home a:hover {
+            text-decoration: underline;
+        }
+        .verification-result-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.result-item {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.timeline p {
+  margin: 5px 0;
+}
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .batch-input-group {
+                flex-direction: column;
+            }
+
+            .batch-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="verification-page">
+        <div class="verification-container">
+            <div class="verification-header">
+                <h1><i class="fas fa-leaf"></i> MangoChain</h1>
+                <p>Verify the authenticity of your mangoes</p>
+            </div>
+
+            <div class="verification-card">
+                <div class="qr-section">
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <p>Scan the QR code on your mango package</p>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">or enter the Batch ID manually below</p>
+                </div>
+
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="manual-entry">
+                    <h3>Enter Batch ID</h3>
+                    <div class="batch-input-group">
+                        <input type="number" id="batchIdInput" placeholder="Enter Batch ID (e.g., 1)">
+                        <button id="verifyBtn">
+                            <i class="fas fa-search"></i> Verify
+                        </button>
+                    </div>
+                </div>
+
+                <div id="verificationResult" class="verification-result-card">
+                    <!-- Results will be populated here -->
+                </div>
+
+                <div class="back-home">
+                    <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+    <!-- <script>
+        // Contract ABI
+        const contractABI = [
+            "function getBatch(uint256 _batchId) public view returns (uint256, string memory, uint256, string memory, string memory, bool, uint256, uint256, uint256, uint256, uint256, string memory, string memory, string memory, uint256, uint256)",
+            "function verifyBatch(uint256 _batchId) public returns (bool)",
+            "function verifyInvoice(uint256 _batchId, string memory _invoiceHash) public view returns (bool)",
+            "function getBatchInvoices(uint256 _batchId) public view returns (uint256[] memory, string[] memory, uint256[] memory, string[] memory, uint256[] memory)"
+        ];
+
+        // Contract Address - Update this after deploying
+        let contractAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+
+        let web3;
+        let contract;
+
+        // Initialize
+        async function init() {
+            if (typeof window.ethereum !== 'undefined') {
+                web3 = new Web3(window.ethereum);
+                contract = new web3.eth.Contract(contractABI, contractAddress);
+            }
+
+            // Setup event listeners
+            document.getElementById('verifyBtn').addEventListener('click', verifyBatch);
+            
+            // Allow Enter key
+            document.getElementById('batchIdInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    verifyBatch();
+                }
+            });
+        }
+
+        async function verifyBatch() {
+            const batchId = document.getElementById('batchIdInput').value;
+            const resultDiv = document.getElementById('verificationResult');
+
+            if (!batchId) {
+                alert('Please enter a Batch ID');
+                return;
+            }
+
+            // Show loading
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'verification-result-card';
+            resultDiv.innerHTML = `
+                <div class="result-header">
+                    <div class="loading-spinner"></div>
+                    <h3>Verifying...</h3>
+                </div>
+                <p>Please wait while we verify this batch on the blockchain.</p>
+            `;
+
+            try {
+                // Get batch details
+                const batch = await contract.methods.getBatch(batchId).call();
+                
+                const statusMap = ['Created', 'At Warehouse', 'In Transit', 'Delivered', 'Verified'];
+                const statusIndex = parseInt(batch[9]);
+
+                // Build timeline based on status
+                let timelineHTML = '';
+                const stages = [
+                    { name: 'Batch Created', desc: `Farmer ID: ${batch[6]} | ${batch[1]} - ${batch[2]} kg` },
+                    { name: 'At Warehouse', desc: batch[7] > 0 ? `Warehouse ID: ${batch[7]}` : 'Pending' },
+                    { name: 'In Transit', desc: batch[12] || 'Pending' },
+                    { name: 'Delivered', desc: batch[8] > 0 ? `Retailer ID: ${batch[8]}` : 'Pending' }
+                ];
+
+                stages.forEach((stage, index) => {
+                    let statusClass = '';
+                    if (index < statusIndex) {
+                        statusClass = 'completed';
+                    } else if (index === statusIndex) {
+                        statusClass = 'active';
+                    }
+
+                    timelineHTML += `
+                        <div class="timeline-item ${statusClass}">
+                            <div class="timeline-content">
+                                <h5>${stage.name}</h5>
+                                <p>${stage.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Display success result
+                resultDiv.className = 'verification-result-card success';
+                resultDiv.innerHTML = `
+                    <div class="result-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>✓ Verified Authentic</h3>
+                    </div>
+                    <p>This mango batch is verified on the blockchain.</p>
+
+                    <div class="batch-info-grid">
+                        <div class="info-item">
+                            <label>Batch ID</label>
+                            <span>#${batchId}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Mango Type</label>
+                            <span>${batch[1]}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Quantity</label>
+                            <span>${batch[2]} kg</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Harvest Date</label>
+                            <span>${batch[3]}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Farm Location</label>
+                            <span>${batch[4]}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Current Status</label>
+                            <span>${statusMap[statusIndex]}</span>
+                        </div>
+                    </div>
+
+                    ${batch[11] ? `
+                        <div class="invoice-section">
+                            <h5><i class="fas fa-file-invoice"></i> Invoice Information</h5>
+                            <div class="info-item">
+                                <label>Invoice Hash</label>
+                                <span style="font-size: 0.8rem; word-break: break-all;">${batch[11]}</span>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="journey-timeline">
+                        <h4><i class="fas fa-route"></i> Journey Timeline</h4>
+                        <div class="timeline">
+                            ${timelineHTML}
+                        </div>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Verification error:', error);
+                
+                // Display error result
+                resultDiv.className = 'verification-result-card error';
+                resultDiv.innerHTML = `
+                    <div class="result-header">
+                        <i class="fas fa-times-circle"></i>
+                        <h3>✗ Verification Failed</h3>
+                    </div>
+                    <p>This batch could not be verified on the blockchain.</p>
+                    <p style="font-size: 0.85rem; color: #721c24;">Error: ${error.message}</p>
+                `;
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', init);
+    </script> -->
+</body>
+</html>
+

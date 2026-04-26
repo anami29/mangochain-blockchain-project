@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangoChain - Full Working Process</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .demo-badge {
+            background: linear-gradient(135deg, #ff6b35, #f7c59f);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 i {
+            color: #ff6b35;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-step {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 180px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .timeline-step.active {
+            border: 3px solid #ff6b35;
+            background: #fff5f0;
+        }
+
+        .timeline-step.completed {
+            border: 3px solid #28a745;
+        }
+
+        .timeline-step i {
+            font-size: 2rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-step.completed i {
+            color: #28a745;
+        }
+
+        .timeline-step h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-step p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .timeline-arrow {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Dashboard Panels */
+        .dashboard-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .panel-header i {
+            font-size: 1.8rem;
+            color: #ff6b35;
+        }
+
+        .panel-header h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        /* Batch Cards */
+        .batch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .batch-card {
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 5px solid #ff6b35;
+            transition: all 0.3s ease;
+        }
+
+        .batch-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .batch-card.alphonso { border-left-color: #ff6b35; }
+        .batch-card.kesar { border-left-color: #ffd700; }
+        .batch-card.totapuri { border-left-color: #32cd32; }
+        .batch-card.neelam { border-left-color: #9400d3; }
+
+        .batch-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .batch-card .mango-icon {
+            font-size: 1.5rem;
+        }
+
+        .batch-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .batch-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+
+        .status-created { background: #e3f2fd; color: #1565c0; }
+        .status-warehouse { background: #fff3e0; color: #ef6c00; }
+        .status-transit { background: #f3e5f5; color: #7b1fa2; }
+        .status-delivered { background: #e8f5e9; color: #2e7d32; }
+        .status-verified { background: #28a745; color: white; }
+
+        .quality-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .grade-a { background: #28a745; color: white; }
+        .grade-b { background: #ffc107; color: #333; }
+        .grade-c { background: #dc3545; color: white; }
+
+        /* QR Code Section */
+        .qr-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .qr-section h2 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+        }
+
+        .qr-display {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .qr-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .qr-card h4 {
+            margin: 1rem 0 0.5rem;
+            color: #333;
+        }
+
+        .qr-card p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        #qrcode1, #qrcode2, #qrcode3 {
+            display: inline-block;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* Journey Timeline */
+        .journey-display {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .journey-display h2 {
+            color: #1a1a2e;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .journey-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #ff6b35, #28a745);
+        }
+
+        .journey-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .journey-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .journey-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff6b35;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #ff6b35;
+        }
+
+        .journey-item.completed::before {
+            background: #28a745;
+            box-shadow: 0 0 0 3px #28a745;
+        }
+
+        .journey-item h4 {
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .journey-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .journey-item .time {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+
+        /* Stats Display */
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .toast.success { background: #28a745; }
+        .toast.error { background: #dc3545; }
+        .toast.info { background: #17a2b8; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid white;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: white;
+            color: #ff6b35;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Verification Modal */
+        .verification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .verification-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .verified-badge {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .verified-badge i {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .verified-badge h3 {
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>MangoChain</span>
+        </div>
+        <div class="demo-badge">
+            <i class="fas fa-play-circle"></i> LIVE DEMO
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero -->
+        <div class="hero">
+            <h1><i class="fas fa-leaf"></i> MangoChain Demo</h1>
+            <p>Watch the complete journey of mangoes from farm to consumer using blockchain technology</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-display">
+            <div class="stat-card">
+                <i class="fas fa-boxes"></i>
+                <div class="number" id="totalBatches">5</div>
+                <div class="label">Mango Batches</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tractor"></i>
+                <div class="number" id="totalFarmers">3</div>
+                <div class="label">Active Farmers</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-warehouse"></i>
+                <div class="number">2</div>
+                <div class="label">Warehouses</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-truck"></i>
+                <div class="number">2</div>
+                <div class="label">Distributors</div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+            <h2 class="section-title">Supply Chain Process Flow</h2>
+            <div class="timeline">
+                <div class="timeline-step active" id="step1">
+                    <i class="fas fa-seedling"></i>
+                    <h4>1. Farmer</h4>
+                    <p>Registers Batch</p>
+                </div>
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-step" id="step2">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>2. Warehouse</h4>
+                    <p>Quality Check</p>
+                </div>
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-step" id="step3">
+                    <i class="fas fa-truck"></i>
+                    <h4>3. Distributor</h4>
+                    <p>Invoice & Transit</p>
+                </div>
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-step" id="step4">
+                    <i class="fas fa-qrcode"></i>
+                    <h4>4. Consumer</h4>
+                    <p>Verify & Track</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Panels -->
+        <div class="dashboard-panels">
+            <!-- Farmer Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-tractor"></i>
+                    <h3>👨‍🌾 Farmer Dashboard</h3>
+                </div>
+                <div id="farmerBatches">
+                    <div class="batch-grid" id="farmerBatchGrid">
+                        <!-- Batch cards will be added here -->
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="simulateFarmerRegistration()">
+                    <i class="fas fa-plus"></i> Register New Batch
+                </button>
+            </div>
+
+            <!-- Warehouse Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-warehouse"></i>
+                    <h3>🏬 Warehouse Dashboard</h3>
+                </div>
+                <div id="warehouseBatches">
+                    <div class="batch-grid" id="warehouseBatchGrid">
+                        <!-- Batches awaiting quality check -->
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="simulateQualityCheck()">
+                    <i class="fas fa-check"></i> Perform Quality Check
+                </button>
+            </div>
+
+            <!-- Distributor Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-truck"></i>
+                    <h3>🚚 Distributor Dashboard</h3>
+                </div>
+                <div id="distributorBatches">
+                    <div class="batch-grid" id="distributorBatchGrid">
+                        <!-- Batches for distribution -->
+                    </div>
+                </div>
+                <button class="btn btn-info" onclick="simulateDistributorActions()">
+                    <i class="fas fa-file-invoice"></i> Generate Invoice & Ship
+                </button>
+            </div>
+        </div>
+
+        <!-- QR Codes Section -->
+        <div class="qr-section">
+            <h2><i class="fas fa-qrcode"></i> QR Codes for Verification</h2>
+            <p>Consumers can scan these QR codes to verify authenticity and trace the complete journey</p>
+            
+            <div class="qr-display">
+                <div class="qr-card">
+                    <div id="qrcode1"></div>
+                    <h4>Batch #1</h4>
+                    <p>Alphonso Mangoes</p>
+                    <button class="btn btn-primary" style="margin-top:10px" onclick="showVerification(1)">
+                        <i class="fas fa-search"></i> Verify
+                    </button>
+                </div>
+                <div class="qr-card">
+                    <div id="qrcode2"></div>
+                    <h4>Batch #2</h4>
+                    <p>Kesar Mangoes</p>
+                    <button class="btn btn-primary" style="margin-top:10px" onclick="showVerification(2)">
+                        <i class="fas fa-search"></i> Verify
+                    </button>
+                </div>
+                <div class="qr-card">
+                    <div id="qrcode3"></div>
+                    <h4>Batch #3</h4>
+                    <p>Totapuri Mangoes</p>
+                    <button class="btn btn-primary" style="margin-top:10px" onclick="showVerification(3)">
+                        <i class="fas fa-search"></i> Verify
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Timeline -->
+        <div class="journey-display">
+            <h2><i class="fas fa-route"></i> Complete Journey of Batch #1 (Alphonso)</h2>
+            <div class="journey-timeline" id="journeyTimeline">
+                <div class="journey-item completed">
+                    <h4>🌱 Batch Created</h4>
+                    <p>Farmer Rahul Sharma registered 500kg of Alphonso mangoes from Ratnagiri farm</p>
+                    <div class="time">Jan 15, 2024 - 9:00 AM</div>
+                </div>
+                <div class="journey-item completed">
+                    <h4>🏬 Received at Warehouse</h4>
+                    <p>Pune Cold Storage received the batch. Temperature: 12°C, Condition: Good</p>
+                    <div class="time">Jan 16, 2024 - 2:30 PM</div>
+                </div>
+                <div class="journey-item completed">
+                    <h4>✅ Quality Check Passed</h4>
+                    <p>Quality Grade: A (Premium). No damage detected. Organic certified.</p>
+                    <div class="time">Jan 17, 2024 - 11:00 AM</div>
+                </div>
+                <div class="journey-item completed">
+                    <h4>📄 Invoice Generated</h4>
+                    <p>Invoice #INV-001 generated on blockchain. Amount: 2.5 ETH</p>
+                    <div class="time">Jan 18, 2024 - 10:00 AM</div>
+                </div>
+                <div class="journey-item completed">
+                    <h4>🚚 In Transit</h4>
+                    <p>Dispatched via Refrigerated Truck - MH 01 AB 1234</p>
+                    <div class="time">Jan 18, 2024 - 3:00 PM</div>
+                </div>
+                <div class="journey-item">
+                    <h4>🏪 Delivered to Retailer</h4>
+                    <p>Mumbai Fresh Mart -Awaiting delivery confirmation</p>
+                    <div class="time">Expected: Jan 19, 2024</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Modal -->
+    <div class="verification-modal" id="verificationModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVerification()">&times;</span>
+            <div class="verified-badge">
+                <i class="fas fa-check-circle"></i>
+                <h3>✓ Verified Authentic</h3>
+                <p>This mango batch is verified on the blockchain</p>
+            </div>
+            <div id="verificationDetails">
+                <!-- Details will be populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Demo Data
+        const mangoTypes = ['Alphonso', 'Kesar', 'Totapuri', 'Neelam', 'Langra'];
+        const farmers = [
+            { name: 'Rahul Sharma', location: 'Ratnagiri, Maharashtra', license: 'FAR-001' },
+            { name: 'Priya Patil', location: 'Solapur, Maharashtra', license: 'FAR-002' },
+            { name: 'Rajendra Kumar', location: 'Lucknow, UP', license: 'FAR-003' }
+        ];
+        
+        let batches = [
+            { id: 1, type: 'Alphonso', quantity: 500, farmer: 'Rahul Sharma', location: 'Ratnagiri', harvestDate: '2024-01-15', organic: true, status: 'delivered', grade: 'A', warehouse: 'Pune Cold Storage', invoice: 'INV-001', price: '2.5 ETH', transport: 'MH 01 AB 1234' },
+            { id: 2, type: 'Kesar', quantity: 300, farmer: 'Priya Patil', location: 'Solapur', harvestDate: '2024-01-16', organic: false, status: 'in_transit', grade: 'B', warehouse: 'Mumbai Storage', invoice: 'INV-002', price: '1.2 ETH', transport: 'MH 02 CD 5678' },
+            { id: 3, type: 'Totapuri', quantity: 800, farmer: 'Rajendra Kumar', location: 'Lucknow', harvestDate: '2024-01-17', organic: true, status: 'at_warehouse', grade: null, warehouse: 'Delhi Cold Chain', invoice: null, price: null, transport: null },
+            { id: 4, type: 'Neelam', quantity: 200, farmer: 'Rahul Sharma', location: 'Ratnagiri', harvestDate: '2024-01-18', organic: true, status: 'created', grade: null, warehouse: null, invoice: null, price: null, transport: null },
+            { id: 5, type: 'Langra', quantity: 450, farmer: 'Priya Patil', location: 'Solapur', harvestDate: '2024-01-19', organic: false, status: 'created', grade: null, warehouse: null, invoice: null, price: null, transport: null }
+        ];
+
+        // Initialize Demo
+        function initDemo() {
+            renderBatches();
+            generateQRCodes();
+            updateTimeline();
+        }
+
+        // Render Batch Cards
+        function renderBatches() {
+            const farmerGrid = document.getElementById('farmerBatchGrid');
+            const warehouseGrid = document.getElementById('warehouseBatchGrid');
+            const distributorGrid = document.getElementById('distributorBatchGrid');
+
+            farmerGrid.innerHTML = '';
+            warehouseGrid.innerHTML = '';
+            distributorGrid.innerHTML = '';
+
+            batches.forEach(batch => {
+                const card = createBatchCard(batch);
+                
+                if (batch.status === 'created') {
+                    farmerGrid.innerHTML += card;
+                } else if (batch.status === 'at_warehouse') {
+                    warehouseGrid.innerHTML += card;
+                } else if (batch.status === 'in_transit' || batch.status === 'delivered') {
+                    distributorGrid.innerHTML += card;
+                }
+            });
+        }
+
+        // Create Batch Card HTML
+        function createBatchCard(batch) {
+            const typeClass = batch.type.toLowerCase();
+            let statusClass = 'status-created';
+            let statusText = 'Created';
+            
+            switch(batch.status) {
+                case 'at_warehouse': statusClass = 'status-warehouse'; statusText = 'At Warehouse'; break;
+                case 'in_transit': statusClass = 'status-transit'; statusText = 'In Transit'; break;
+                case 'delivered': statusClass = 'status-delivered'; statusText = 'Delivered'; break;
+            }
+
+            let gradeBadge = '';
+            if (batch.grade) {
+                const gradeClass = 'grade-' + batch.grade.toLowerCase();
+                gradeBadge = `<span class="quality-badge ${gradeClass}">Grade ${batch.grade}</span>`;
+            }
+
+            return `
+                <div class="batch-card ${typeClass}">
+                    <h4><span class="mango-icon">🥭</span> ${batch.type}</h4>
+                    <p><strong>Batch #${batch.id}</strong></p>
+                    <p>Quantity: ${batch.quantity} kg</p>
+                    <p>Farmer: ${batch.farmer}</p>
+                    <p>Location: ${batch.location}</p>
+                    <p>Organic: ${batch.organic ? '✅ Yes' : '❌ No'}</p>
+                    <span class="batch-status ${statusClass}">${statusText}</span>
+                    ${gradeBadge}
+                </div>
+            `;
+        }
+
+        // Generate QR Codes
+        function generateQRCodes() {
+            // Clear existing
+            document.getElementById('qrcode1').innerHTML = '';
+            document.getElementById('qrcode2').innerHTML = '';
+            document.getElementById('qrcode3').innerHTML = '';
+
+            // Generate new QR codes
+            new QRCode(document.getElementById('qrcode1'), {
+                text: 'MangoChain://verify/batch/1',
+                width: 128,
+                height: 128
+            });
+
+            new QRCode(document.getElementById('qrcode2'), {
+                text: 'MangoChain://verify/batch/2',
+                width: 128,
+                height: 128
+            });
+
+            new QRCode(document.getElementById('qrcode3'), {
+                text: 'MangoChain://verify/batch/3',
+                width: 128,
+                height: 128
+            });
+        }
+
+        // Update Timeline
+        function updateTimeline() {
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const step4 = document.getElementById('step4');
+
+            // Check completed steps
+            const allCreated = batches.some(b => b.status !== 'created');
+            const allQualityChecked = batches.some(b => b.grade);
+            const allInTransit = batches.some(b => b.status === 'in_transit');
+
+            if (allCreated) step1.classList.add('completed');
+            if (allQualityChecked) step2.classList.add('completed');
+            if (allInTransit) step3.classList.add('completed');
+        }
+
+        // Simulate Farmer Registration
+        function simulateFarmerRegistration() {
+            showToast('🌱 Registering new mango batch on blockchain...', 'info');
+            
+            setTimeout(() => {
+                const newBatch = {
+                    id: batches.length + 1,
+                    type: mangoTypes[Math.floor(Math.random() * mangoTypes.length)],
+                    quantity: Math.floor(Math.random() * 500) + 100,
+                    farmer: farmers[Math.floor(Math.random() * farmers.length)].name,
+                    location: farmers[Math.floor(Math.random() * farmers.length)].location,
+                    harvestDate: new Date().toISOString().split('T')[0],
+                    organic: Math.random() > 0.5,
+                    status: 'created',
+                    grade: null,
+                    warehouse: null,
+                    invoice: null,
+                    price: null,
+                    transport: null
+                };
+                
+                batches.push(newBatch);
+                renderBatches();
+                updateTimeline();
+                showToast('✅ Batch #' + newBatch.id + ' registered successfully!', 'success');
+            }, 1500);
+        }
+
+        // Simulate Quality Check
+        function simulateQualityCheck() {
+            const pendingBatch = batches.find(b => b.status === 'at_warehouse');
+            
+            if (!pendingBatch) {
+                showToast('⚠️ No batches pending quality check', 'error');
+                return;
+            }
+
+            showToast('🏬 Performing quality check...', 'info');
+            
+            setTimeout(() => {
+                const grades = ['A', 'B', 'C'];
+                pendingBatch.grade = grades[Math.floor(Math.random() * grades.length)];
+                pendingBatch.status = 'in_transit';
+                
+                renderBatches();
+                updateTimeline();
+                showToast('✅ Quality check completed! Grade: ' + pendingBatch.grade, 'success');
+            }, 1500);
+        }
+
+        // Simulate Distributor Actions
+        function simulateDistributorActions() {
+            const pendingBatch = batches.find(b => b.status === 'at_warehouse' || b.status === 'in_transit');
+            
+            if (!pendingBatch) {
+                showToast('⚠️ No batches ready for distribution', 'error');
+                return;
+            }
+
+            showToast('🚚 Generating invoice and preparing shipment...', 'info');
+            
+            setTimeout(() => {
+                pendingBatch.status = 'delivered';
+                pendingBatch.invoice = 'INV-00' + pendingBatch.id;
+                pendingBatch.price = (pendingBatch.quantity * 0.005).toFixed(1) + ' ETH';
+                pendingBatch.transport = 'MH ' + Math.floor(Math.random() * 90 + 10) + ' ' + 
+                    String.fromCharCode(65 + Math.floor(Math.random() * 26)) + 
+                    String.fromCharCode(65 + Math.floor(Math.random() * 26)) + ' ' + 
+                    Math.floor(Math.random() * 9000 + 1000);
+                
+                renderBatches();
+                updateTimeline();
+                showToast('✅ Invoice ' + pendingBatch.invoice + ' generated! Batch delivered.', 'success');
+            }, 1500);
+        }
+
+        // Show Verification Modal
+        function showVerification(batchId) {
+            const batch = batches.find(b => b.id === batchId);
+            if (!batch) return;
+
+            const modal = document.getElementById('verificationModal');
+            const details = document.getElementById('verificationDetails');
+
+            details.innerHTML = `
+                <div style="text-align: left; margin-top: 1rem;">
+                    <h4 style="margin-bottom: 1rem;">📋 Batch Details</h4>
+                    <p><strong>Batch ID:</strong> #${batch.id}</p>
+                    <p><strong>Mango Type:</strong> ${batch.type}</p>
+                    <p><strong>Quantity:</strong> ${batch.quantity} kg</p>
+                    <p><strong>Farmer:</strong> ${batch.farmer}</p>
+                    <p><strong>Farm Location:</strong> ${batch.location}</p>
+                    <p><strong>Harvest Date:</strong> ${batch.harvestDate}</p>
+                    <p><strong>Organic Certified:</strong> ${batch.organic ? '✅ Yes' : '❌ No'}</p>
+                    ${batch.grade ? `<p><strong>Quality Grade:</strong> <span class="quality-badge grade-${batch.grade.toLowerCase()}">Grade ${batch.grade}</span></p>` : ''}
+                    ${batch.warehouse ? `<p><strong>Warehouse:</strong> ${batch.warehouse}</p>` : ''}
+                    ${batch.invoice ? `<p><strong>Invoice:</strong> ${batch.invoice}</p>` : ''}
+                    ${batch.price ? `<p><strong>Price:</strong> ${batch.price}</p>` : ''}
+                    ${batch.transport ? `<p><strong>Transport:</strong> ${batch.transport}</p>` : ''}
+                    <p><strong>Status:</strong> <span class="batch-status status-${batch.status.replace('_', '-')}">${batch.status.replace('_', ' ').toUpperCase()}</span></p>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #f0f0f0; border-radius: 10px;">
+                        <p style="font-size: 0.85rem; color: #666;">
+                            <i class="fas fa-lock"></i> 
+                            This data is verified on the blockchain and cannot be tampered with.
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('show');
+        }
+
+        // Close Verification Modal
+        function closeVerification() {
+            document.getElementById('verificationModal').classList.remove('show');
+        }
+
+        // Show Toast
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('verificationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVerification();
+            }
+        });
+
+        // Initialize on load
+        window.onload = initDemo;
+    </script>
+</body>
+</html>
+

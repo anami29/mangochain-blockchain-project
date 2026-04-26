@@ -1,0 +1,36 @@
+{
+  "name": "mangochain",
+  "version": "1.0.0",
+  "description": "MangoChain: Blockchain-Verified Mango Supply Network",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "supply-chain",
+    "mango",
+    "smart-contracts"
+  ],
+  "author": "MangoChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.4",
+    "cors": "^2.8.6",
+    "express": "^4.22.1",
+    "mongoose": "^9.2.4",
+    "multer": "^1.4.5-lts.1",
+    "web3": "^4.1.1"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@types/node": "^22.19.15",
+    "ethers": "^5.8.0",
+    "hardhat": "^2.22.3",
+    "typescript": "~5.8.0"
+  },
+  "type": "module"
+}
